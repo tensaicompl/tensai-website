@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>TensAI · Workspace</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../../tokens/colors_and_type.css" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="../../assets/logos/icon-black.svg" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-screen-label="App · Workspace">
+<div id="root"></div>
+
+<script type="text/babel" src="Sidebar.jsx"></script>
+<script type="text/babel" src="Topbar.jsx"></script>
+<script type="text/babel" src="Thread.jsx"></script>
+<script type="text/babel" src="Composer.jsx"></script>
+<script type="text/babel" src="EmptyState.jsx"></script>
+
+<script type="text/babel">
+// Seed threads
+const initialThreads = [
+  {
+    id: 't1', title: 'Pricing v2 — competitive analysis', turns: 28,
+    messages: [
+      { role: 'user', time: '2:11 PM', content: 'Walk me through the three pricing shapes we have on the table and which one closes the most ground with Acme.' },
+      { role: 'ai', time: '2:14 PM', model: 'tensai-v1', sources: ['acme-pricing-q3.pdf', 'win-loss-2026.csv', 'pricing-v1-notes.md'], content:
+        `Three shapes are viable:
+
+1. Flat per-seat ($24/mo) — simplest, recovers 22% of Acme delta.
+2. Two-tier with a mid Team plan — recovers 38% without cannibalizing enterprise. This is the strongest middle path.
+3. Usage-meter with a soft cap — recovers 45% but adds support load and finance complexity.
+
+Recommend shape 2 as the v2 anchor. It tracks the same growth curve as Acme in the segment we lose most often (50-200 seat orgs).` }
+    ]
+  },
+  { id: 't2', title: 'Onboarding draft — beta cohort', turns: 9, messages: [] },
+  { id: 't3', title: 'Q4 OKR tree', turns: 14, messages: [] },
+  { id: 't4', title: 'Customer brief — Halcyon', turns: 6, messages: [] },
+  { id: 't5', title: 'Roadmap diff Sept → Nov', turns: 31, messages: [] },
+];
+
+function App() {
+  const [threads, setThreads] = React.useState(initialThreads);
+  const [activeId, setActiveId] = React.useState('t1');
+
+  React.useEffect(() => {
+    const tick = () => window.lucide && window.lucide.createIcons();
+    tick();
+    const t = setTimeout(tick, 200);
+    return () => clearTimeout(t);
+  });
+
+  const active = threads.find(t => t.id === activeId);
+
+  const newThread = () => {
+    const id = 't' + (threads.length + 1);
+    const nt = { id, title: 'New thread', turns: 0, messages: [] };
+    setThreads([nt, ...threads]);
+    setActiveId(id);
+  };
+
+  const send = (text) => {
+    setThreads(ts => ts.map(t => {
+      if (t.id !== activeId) return t;
+      const now = new Date();
+      const time = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      const userMsg = { role: 'user', time, content: text };
+      const aiMsg = {
+        role: 'ai', time, model: 'tensai-v1',
+        content: `Thinking through "${text.slice(0, 80)}${text.length > 80 ? '…' : ''}".
+
+This is a preview build — connect a model to see real responses. In production, TensAI would route this through tensai-v1, return calibrated output, and ground citations in your workspace sources.`
+      };
+      const newMessages = [...t.messages, userMsg, aiMsg];
+      const title = t.title === 'New thread' && t.messages.length === 0 ? text.slice(0, 48) : t.title;
+      return { ...t, messages: newMessages, turns: t.turns + 1, title };
+    }));
+  };
+
+  const pickPrompt = (p) => send(p);
+
+  return (
+    <div className="app">
+      <Sidebar
+        threads={threads}
+        activeThreadId={activeId}
+        onSelectThread={setActiveId}
+        onNewThread={newThread}
+      />
+      <div className="main">
+        <Topbar title={active && active.title} />
+        {active && active.messages.length > 0
+          ? <Thread messages={active.messages} />
+          : <EmptyState onPick={pickPrompt} />
+        }
+        <Composer onSend={send} />
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

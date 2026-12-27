@@ -1,0 +1,32 @@
+---
+title: "Context engineering has replaced prompt engineering"
+excerpt: "What the model sees matters more than how you phrase the request. Four operations cover most of the work, and adding more is rarely the answer."
+date: "2026-05-10"
+---
+
+Context engineering is the work of deciding what a model sees before it answers. The term spread in June 2025, when [Tobi Lütke and Andrej Karpathy](https://simonwillison.net/2025/jun/27/context-engineering/) both argued for it over "prompt engineering", and it stuck because it named something practitioners already knew: getting useful output from a language model had long since expanded beyond writing clever prompts. Prompt engineering optimises a single message. Context engineering optimises the entire information environment the model operates within.
+
+The context window is a limited resource, and how you populate it determines almost everything.
+
+## Four operations
+
+It helps to break the work into four operations. Lance Martin describes a close equivalent as [write, select, compress and isolate](https://rlancemartin.github.io/2025/06/23/context_engineering/).
+
+- **Offload.** Move information out of the context window into external storage, such as a file system, a structured cache or a vector database.
+- **Retrieve.** Pull relevant information back in at the moment it is needed, with enough precision that noise does not dilute the signal.
+- **Compress.** Reduce the token footprint of what must stay, through summarisation, distillation or structured extraction.
+- **Isolate.** Partition context so that the parts of a multi-agent system do not contaminate each other's working memory.
+
+## More context is not better
+
+<Callout title="What the research found">
+A February 2026 study, [Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988), tested whether repository context files help coding agents. Across models and agents, adding them did not generally improve task success, and it raised inference cost by over 20% on average. The agents followed the instructions well. Overviews of the repository did not help. The authors still find the files useful for non-standard practices.
+</Callout>
+
+The lesson is that relevance decides the outcome, not volume. Write down what the model could not work out for itself, and leave out the rest.
+
+## Treat it as a data quality problem
+
+Context engineering requires the same rigour as any other data quality problem. A retrieval system that surfaces stale or irrelevant chunks will degrade an agent's performance regardless of how capable the underlying model is. A system prompt that contradicts itself will confuse any reasoning that depends on coherent instructions.
+
+The discipline is not about filling the context window. It is about filling it with the right information at the right time, at the smallest token cost that preserves the signal. That is why the work has moved from an individual prompt-writing skill to a systems design responsibility. Context is one of the guides in [the harness](/blog/harness-engineering) around the model.

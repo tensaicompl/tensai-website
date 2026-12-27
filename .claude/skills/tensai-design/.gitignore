@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+__MACOSX/
+.vscode/
+.idea/
+
+# Workspace scratch
+_source/
+_review/
+*.log
+.tmp/
+
+# Dependencies (in case someone later adds a build step)
+node_modules/
+.npm/
+.pnpm-store/
+dist/
+build/
