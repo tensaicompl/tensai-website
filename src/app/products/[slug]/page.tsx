@@ -3,11 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { ContactBand } from "@/components/ContactBand";
+import { DemoPlaceholder } from "@/components/DemoPlaceholder";
 import { Page } from "@/components/Page";
 import { Placeholder } from "@/components/Placeholder";
 import { ProductFrame } from "@/components/ProductFrame";
 import { ProductList } from "@/components/ProductList";
 import { Reveal } from "@/components/Reveal";
+import { Walkthrough } from "@/components/Walkthrough";
+import { Window } from "@/components/Window";
 import { PRODUCTS } from "@/lib/products";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -36,9 +39,17 @@ export default async function ProductPage({ params }: Props) {
   const features = product.features.length
     ? product.features
     : ["first", "second", "third"].map((nth) => ({
-        title: null,
-        body: <Placeholder>the {nth} thing {product.name} does</Placeholder>,
+        title: <Placeholder>name of the {nth} feature</Placeholder>,
+        body: <Placeholder>what it lets you do, in one or two sentences</Placeholder>,
       }));
+  const steps = features.map((feature, i) => ({
+    ...feature,
+    demo: (
+      <Window>
+        <DemoPlaceholder scene={i}>animation {i + 1}</DemoPlaceholder>
+      </Window>
+    ),
+  }));
 
   return (
     <Page key={slug}>
@@ -65,19 +76,16 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="shell pt-14 md:pt-20">
-        <ProductFrame product={product} priority sizes="(min-width: 1248px) 984px, 82vw" />
+      <section className="shell pt-14 pb-[clamp(56px,7vw,96px)] md:pt-20">
+        <Reveal>
+          <ProductFrame product={product} priority sizes="(min-width: 1248px) 984px, 82vw" />
+        </Reveal>
       </section>
 
-      <section className="shell section">
-        <h2 className="heading">What it does</h2>
-        <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
-          {features.map((feature, i) => (
-            <Reveal key={i} index={i} className="border-t border-line pt-5">
-              {feature.title && <h3 className="text-lg">{feature.title}</h3>}
-              <p className="mt-2 text-ink-2">{feature.body}</p>
-            </Reveal>
-          ))}
+      <section className="section border-t border-line">
+        <div className="shell">
+          <h2 className="heading mb-10">What it does</h2>
+          <Walkthrough steps={steps} />
         </div>
       </section>
 

@@ -14,11 +14,11 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const description =
-  "TensAI is an AI startup. We made AgentVan, qAgent Platform and No-Merger.";
+  "We help enterprises unlock the value of AI. Makers of AgentVan, qAgent Platform and No-Merger.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "TensAI: Driving innovation", template: "%s | TensAI" },
+  title: { default: "TensAI: Unlock the value of AI", template: "%s | TensAI" },
   description,
   openGraph: { siteName: "TensAI", type: "website", description },
   twitter: { card: "summary_large_image" },

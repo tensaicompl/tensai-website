@@ -19,6 +19,8 @@ This repo has no git remote on purpose. Do not add one, push, or deploy unless t
 ## Content Rules
 - Never invent product descriptions, metrics, customers, quotes or team facts. If something is unknown, use `<Placeholder>`.
 - Product content lives only in `src/lib/products.ts`. Empty fields render as placeholders.
+- Main message (the owner's wording): "We help enterprises unlock the value of AI". We are practitioners and builders, and we focus on outcomes. Never use the word "hype" in site copy.
+- Voice: warm and confident, like a person talking to a client. Avoid both flat, literal sentences and buzzwords. British spelling. No em dashes in page copy.
 - Site URL and contact email live in `src/lib/site.ts`.
 - Blog posts are MDX in `content/blog/` (`title`, `excerpt`, `date`). Link every outside fact to a source that was checked. Do not mention the old framework.
 - Legal text is MDX in `content/privacy.mdx` and `content/terms.mdx`.
@@ -48,7 +50,9 @@ Old framework URLs redirect in `next.config.ts`: to the matching blog post if th
 
 ## Important Patterns
 - `SiteNav` and `SiteFooter` are in the root layout. Each page wraps its content in `<Page>`, which provides the page transition.
-- Keep pages quiet: three type sizes (`.title`, `.heading`, `.lead`), hairlines, and `.split` for a label beside a list.
+- Keep pages quiet: three type sizes (`.title`, `.heading`, `.lead`) plus `.display` for the homepage headline only, hairlines, and `.split` for a label beside a list.
+- Every hairline list uses `.rows` and `.row`: equal row heights, content centred vertically, one shared first-column width. Do not set row sizes per list.
+- Product animations are stand-ins for now: `<DemoPlaceholder>` inside `<Window>`. The product page uses `<Walkthrough>`, which keeps one animation in place while the steps scroll. Real animations replace the `demo` of each step.
 - Tokens, shared classes and all motion are in `src/app/globals.css`. See `DESIGN-BINDING.md`.
 - Animate only `opacity` and `transform`, inside `prefers-reduced-motion: no-preference`. Use `<Reveal>` for scroll entrances, but never on text lists.
 - Theme is `data-theme` on `<html>`, set by the inline script in `layout.tsx` before first paint.

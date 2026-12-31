@@ -19,7 +19,7 @@ export default function ProductsPage() {
     <Page>
       <section className="shell pt-16 md:pt-24">
         <h1 className="title">Products</h1>
-        <p className="lead mt-4 max-w-[44ch]">Three products, all made by TensAI.</p>
+        <p className="lead mt-4 max-w-[44ch]">Three products, designed and built by TensAI.</p>
       </section>
 
       <div className="shell grid gap-20 pt-14 pb-[clamp(72px,9vw,128px)] md:gap-28 md:pt-20">
@@ -27,7 +27,7 @@ export default function ProductsPage() {
           <Reveal key={product.slug}>
             <Link
               href={`/products/${product.slug}`}
-              className="group grid items-end gap-6 md:grid-cols-2 md:gap-12"
+              className="group grid items-center gap-6 md:grid-cols-2 md:gap-12"
             >
               <div className={i % 2 ? "md:order-last" : ""}>
                 <ProductFrame product={product} priority={i === 0} sizes="(min-width: 768px) 560px, 90vw" />

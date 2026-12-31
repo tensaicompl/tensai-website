@@ -7,14 +7,14 @@ import { Placeholder } from "./Placeholder";
 /** Quiet rows: name, one line about it, arrow. */
 export function ProductList({ products }: { products: Product[] }) {
   return (
-    <ul className="border-t border-line">
+    <ul className="rows">
       {products.map((product) => (
-        <li key={product.slug} className="border-b border-line">
+        <li key={product.slug}>
           <Link
             href={`/products/${product.slug}`}
-            className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-5 sm:grid-cols-[200px_1fr_auto]"
+            className="group row row-with-arrow"
           >
-            <span className="text-[17px] font-medium">
+            <span className="font-display text-[17px] font-medium tracking-[-0.03em]">
               <ViewTransition name={`product-${product.slug}`} share="product-name" default="none">
                 <span className="link inline-block">{product.name}</span>
               </ViewTransition>
@@ -22,7 +22,9 @@ export function ProductList({ products }: { products: Product[] }) {
             <span className="col-start-1 row-start-2 text-ink-2 sm:col-start-2 sm:row-start-1">
               {product.tagline ?? <Placeholder>one line about {product.name}</Placeholder>}
             </span>
-            <Arrow />
+            <span className="col-start-2 row-span-2 row-start-1 sm:col-start-3 sm:row-span-1">
+              <Arrow />
+            </span>
           </Link>
         </li>
       ))}

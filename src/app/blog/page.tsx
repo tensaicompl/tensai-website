@@ -5,7 +5,7 @@ import { getPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Notes from TensAI on building reliable AI systems.",
+  description: "What TensAI is learning about building AI that people can rely on.",
 };
 
 export default async function BlogPage() {
@@ -14,7 +14,9 @@ export default async function BlogPage() {
       <section className="shell split pt-16 pb-[clamp(72px,9vw,128px)] md:pt-24">
         <div>
           <h1 className="title">Blog</h1>
-          <p className="lead mt-4 max-w-[28ch]">Notes on building reliable AI systems.</p>
+          <p className="lead mt-4 max-w-[28ch]">
+            What we are learning about building AI that people can rely on.
+          </p>
         </div>
         <PostList posts={await getPosts()} />
       </section>

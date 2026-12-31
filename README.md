@@ -1,6 +1,6 @@
 # TensAI Website 2
 
-The company website of TensAI, an AI startup. It introduces the company and its
+The company website of TensAI, a startup that helps enterprises unlock the value of AI. It introduces the company and its
 three products (AgentVan, qAgent Platform and No-Merger), and has a blog.
 
 This repo is local only for now. It has no remote and is not deployed.
@@ -25,6 +25,9 @@ Missing content is shown on the site as small grey text that starts with
 | Content | Where |
 |---|---|
 | Product description, link, screenshot, features | `src/lib/products.ts` |
+| Main product animation | `src/components/ProductFrame.tsx` |
+| Animation for each feature | `steps` in `src/app/products/[slug]/page.tsx` |
+| Customer result and quote | "Results" in `src/app/page.tsx` |
 | Public contact email | `CONTACT_EMAIL` in `src/lib/site.ts` |
 | Company story, founding year, location, team | `src/app/about/page.tsx` |
 

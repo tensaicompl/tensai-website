@@ -11,7 +11,8 @@ Everything is generated from the vector files in the design system:
 | `public/brand/enso.webp` | `icon-black.svg`, trimmed | Homepage hero |
 | `public/brand/enso-small.webp` | same | Header, footer |
 | Letter outlines in `src/components/Logo.tsx` | `logo-lockup-black.svg` | Header, footer |
-| `src/app/icon.png`, `apple-icon.png`, `favicon.ico` | `icon-black.svg` on white | Browser tabs, home screens |
+| `src/app/icon.svg`, `favicon.ico` | `enso.webp`, transparent. The SVG turns white in dark mode | Browser tabs |
+| `src/app/apple-icon.png` | `icon-black.svg` on white, because iOS fills transparency with black | Home screens |
 | `src/app/opengraph-image.png` | `logo-lockup-black.svg` | Link previews |
 
 The images are used as CSS masks filled with `currentColor`, so one file covers
@@ -46,6 +47,8 @@ the logo is never typed.
 | Enso draws itself once | Conic mask over a bitmap, CSS only |
 | Hero text | `.rise`, CSS only, does not wait for JavaScript |
 | Scroll entrances | `<Reveal>`, one shared IntersectionObserver |
+| Stand-in product animations | `.demo-bar`, CSS only, plays once when in view |
+| Product walkthrough | Sticky stage; one IntersectionObserver picks the active step |
 | Product window lifts on hover | `transform` transition |
 | Page changes | React `<ViewTransition>`; product names morph into page titles |
 | Theme change | View transition crossfade |

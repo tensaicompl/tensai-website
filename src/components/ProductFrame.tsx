@@ -1,8 +1,9 @@
 import Image from "next/image";
-import type { Product } from "@/lib/products";
-import { Placeholder } from "./Placeholder";
+import { PRODUCTS, type Product } from "@/lib/products";
+import { DemoPlaceholder } from "./DemoPlaceholder";
+import { Window } from "./Window";
 
-/** A product screenshot inside a plain window. */
+/** The main picture of a product: its screenshot, or a stand-in animation. */
 export function ProductFrame({
   product,
   priority = false,
@@ -13,30 +14,23 @@ export function ProductFrame({
   sizes: string;
 }) {
   return (
-    <div className="frame">
-      <div className="window">
-        <div className="window-bar" aria-hidden="true">
-          <i />
-          <i />
-          <i />
+    <Window>
+      {product.screenshot ? (
+        <div className="relative flex-1">
+          <Image
+            src={product.screenshot}
+            alt={`${product.name} screenshot`}
+            fill
+            sizes={sizes}
+            priority={priority}
+            className="object-cover object-top"
+          />
         </div>
-        {product.screenshot ? (
-          <div className="relative flex-1">
-            <Image
-              src={product.screenshot}
-              alt={`${product.name} screenshot`}
-              fill
-              sizes={sizes}
-              priority={priority}
-              className="object-cover object-top"
-            />
-          </div>
-        ) : (
-          <div className="grid flex-1 place-items-center p-4 text-center">
-            <Placeholder>screenshot</Placeholder>
-          </div>
-        )}
-      </div>
-    </div>
+      ) : (
+        <DemoPlaceholder scene={PRODUCTS.findIndex((p) => p.slug === product.slug)}>
+          animation
+        </DemoPlaceholder>
+      )}
+    </Window>
   );
 }

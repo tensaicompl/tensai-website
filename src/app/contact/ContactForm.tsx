@@ -53,7 +53,7 @@ export function ContactForm() {
         </button>
       </div>
       <p role="status" className="min-h-6">
-        {status === "sent" && "Message sent. We will reply by email."}
+        {status === "sent" && "Thank you. Your message is on its way, and we will reply by email."}
         {status === "failed" && (
           <span className="text-[var(--danger)]">
             Your message was not sent. It is still in the form, so you can try again.
