@@ -1,0 +1,48 @@
+---
+title: "How to test AI on real work"
+excerpt: "A small set of real examples is worth more than a polished demonstration. How such a set is built and used."
+date: "2026-12-28"
+---
+
+AI systems do not always give the same answer twice, and an answer may be well written and still be wrong. They therefore cannot be tested in quite the same way as conventional software. They can, however, be tested, and the method is less complicated than is often assumed.
+
+## Start with a small set of examples
+
+A test set is a list of realistic tasks, each with a description of what a good result looks like. Hundreds of cases are not needed at the beginning. In [guidance published by Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), 20 to 50 simple tasks taken from real failures are described as a great start.
+
+Suitable examples can be found in several places:
+
+- checks that are already carried out by hand before a release
+- tasks that are performed frequently by users
+- complaints, support requests and reported errors
+- unusual cases remembered by experienced colleagues
+
+Personal and confidential data should be removed or replaced before examples are stored. Cases should also be included in which the correct behaviour is to decline, to ask a question or to pass the task to a person.
+
+## Define what "good" means
+
+The expected result should be described so precisely that two people would reach the same verdict. "The summary is helpful" is open to interpretation. "The summary contains the parties, the term and the notice period, and nothing that is not in the contract" is not.
+
+This step is best led by those who know the work. If they disagree about what a good result is, the disagreement should be settled before the system is built.
+
+## Three ways to check results
+
+| Method | Suitable for | Limitation |
+|---|---|---|
+| Rules in code | Formats, required fields, amounts, correct use of tools | Meaning cannot be judged |
+| A second AI model | Tone, completeness, agreement with a source | May be wrong itself and has to be compared with human judgement |
+| Human review | Difficult or sensitive cases | Slow and costly |
+
+Rules should be used wherever they are sufficient, since they are fast, inexpensive and consistent. A model is used where meaning has to be assessed. Human review is reserved for the cases that need it, and for checking from time to time whether the other two methods can still be trusted.
+
+## Test at the right moments
+
+The test set should be run whenever something is changed: the instructions, the model, the documents or the connected tools. An improvement in one place often causes a deterioration in another, and without a test this will be discovered by users.
+
+Because results vary, important cases should be run several times. A task that succeeds in eight out of ten attempts has not been solved. Whether it is acceptable depends on what happens in the other two.
+
+## Let the set grow
+
+After launch, every relevant error that is reported should be added to the test set. Over time, a record is created of what the system must be able to do. It is also what allows a new model to be assessed in days, because the question of whether it is better can be answered with the organisation's own examples.
+
+The place of testing within the wider system is described in [Harness engineering](/blog/harness-engineering).

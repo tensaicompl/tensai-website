@@ -1,0 +1,50 @@
+---
+title: "How to measure the value of AI"
+excerpt: "Impressions are not evidence. A short guide to baselines, useful measures and honest reporting."
+date: "2026-12-29"
+---
+
+The question "is it working?" is asked about every AI project, usually after the money has been spent. It can be answered with confidence only if some preparation was done before the start.
+
+## Why impressions are not enough
+
+In 2025, an experiment was carried out by the research organisation METR with [16 experienced software developers and 246 real tasks](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/). Before the work began, the developers expected AI to make them 24% faster. Afterwards, they believed that they had been 20% faster. The measurements showed that the tasks had taken 19% longer.
+
+The result should not be read as a verdict on today's tools. The study was small, and METR has since stated that it is out of date and that [developers are probably faster with current tools](https://metr.org/blog/2026-02-24-uplift-update/), although a reliable figure could not be established. The wider lesson remains valid: the people involved misjudged the effect, and it became visible only because time was measured.
+
+## Begin with a baseline
+
+The current situation has to be recorded before anything is changed. For a typical process, four values are sufficient:
+
+- how many cases are handled in a normal week
+- how long one case takes, including waiting and corrections
+- how often errors occur, and what they cost
+- how satisfied customers or colleagues are with the result
+
+Two to four weeks of data will often be enough. Estimates made after the launch are much less reliable, because the old process is quickly forgotten.
+
+## Three levels of measurement
+
+| Level | Question | Examples |
+|---|---|---|
+| Use | Is the system being used? | Active users, repeated use, tasks completed |
+| Quality | Are the results good enough? | Acceptance rate, corrections, error rate |
+| Outcome | Has something improved for the business? | Handling time, cost per case, revenue, customer satisfaction |
+
+All three are needed. Outcomes explain whether the investment was worthwhile, while use and quality explain why. If the outcome is disappointing, it can then be determined whether the tool is poor, or good but hardly used.
+
+## Common mistakes
+
+**Time saved is treated as money saved.** Ten minutes per person per day appear in the accounts only if the time is used for something else of value. It should be stated what is being done with it.
+
+**Costs are left out.** Licences and model usage are easily counted. Reviewing output, correcting errors, training and maintenance should be included as well.
+
+**Everything is credited to AI.** Other changes are often made at the same time. Where possible, a group that uses the system should be compared with a similar group that does not yet have it. A rollout in stages provides this comparison without additional effort.
+
+**Only success is reported.** Results that fell short of expectations are at least as useful for the next decision.
+
+## One page is enough
+
+A good report fits on a single page. It contains the baseline, the target, the current value, the full cost and a recommendation: extend, adjust or stop. It is written for the person who has to make that decision and is updated on fixed dates.
+
+If a target cannot be formulated in this way, the use case itself should be reconsidered. Some guidance is given in [How to choose a first AI use case](/blog/choosing-ai-use-cases).

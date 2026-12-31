@@ -1,0 +1,46 @@
+---
+title: "How to avoid lock-in with AI"
+excerpt: "Models and suppliers will change. Which open standards help, and what should remain in your own hands."
+date: "2026-12-28"
+---
+
+New AI models are released several times a year, and today's best choice may not be next year's. A system should therefore be designed so that a model or a supplier can be replaced without starting again. Complete independence is neither possible nor necessary. What matters is that the cost of a change is known and acceptable.
+
+## Where dependence arises
+
+The model itself is often the easiest part to replace. Dependence tends to develop in less visible places: in connections to internal systems that were built for one product, in instructions tuned to one model, and in data, test results and usage records that are held only by the supplier.
+
+## Open standards that help
+
+Several standards have been established for the points at which AI systems are connected. Three are particularly relevant.
+
+**Model Context Protocol (MCP)** is [an open standard for connecting AI applications to external systems](https://modelcontextprotocol.io/introduction), such as databases, files and tools. A connection that is built once can be used by any application that supports the protocol.
+
+**Agent2Agent (A2A)** is a protocol that allows agents from different vendors to find each other and work together. It was created by Google and [handed over to the Linux Foundation in June 2025](https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents).
+
+**AGENTS.md** is [a simple text format](https://agents.md/) in which instructions for coding agents are kept alongside the code. The same file can be read by different tools.
+
+MCP and AGENTS.md are now maintained under the [Agentic AI Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation), which was formed within the Linux Foundation in December 2025. Its members include Amazon Web Services, Anthropic, Google, Microsoft and OpenAI. A standard that is supported by competitors is less likely to be steered by one of them alone.
+
+For monitoring, [conventions for generative AI](https://github.com/open-telemetry/semantic-conventions-genai) are being prepared by the OpenTelemetry project. They are still marked as under development, so changes should be expected.
+
+## What should remain in your own hands
+
+Standards reduce the effort of a change, but they do not remove it. The following should be stored and controlled by the organisation itself:
+
+- its data, in a format that can be exported
+- its instructions and workflows, under version control
+- its [test sets](/blog/testing-ai-on-real-work) and results
+- its rules on permissions, and its records of what was done
+
+Test sets deserve special attention. Without them, a new model can be connected quickly, but it cannot be shown that it performs as well as the old one.
+
+## Questions for suppliers
+
+Before a contract is signed, clear answers should be obtained to a few questions. In which format can data be exported, and how long does this take? Can the underlying model be changed? Which open standards are supported today, and which are only planned? What happens to stored data when the contract ends?
+
+In the European Union, customers are also supported by law. Under the [Data Act](https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained), providers of cloud and similar data processing services may no longer charge for switching from 12 January 2027. Amendments to the Act have been proposed by the Commission, so the current text should be consulted.
+
+## A sensible balance
+
+Preparing for every possible change is expensive as well. An additional layer that hides all differences between models may also hide the features that make one of them useful. It is usually sufficient if the connections follow open standards, the organisation's own knowledge is kept in its own hands, and a change of model is tried out occasionally with the existing test set.

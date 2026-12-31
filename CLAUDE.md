@@ -22,7 +22,7 @@ This repo has no git remote on purpose. Do not add one, push, or deploy unless t
 - Main message (the owner's wording): "We help enterprises unlock the value of AI". We are practitioners and builders, and we focus on outcomes. Never use the word "hype" in site copy.
 - Voice: warm and confident, like a person talking to a client. Avoid both flat, literal sentences and buzzwords. British spelling. No em dashes in page copy.
 - Site URL and contact email live in `src/lib/site.ts`.
-- Blog posts are MDX in `content/blog/` (`title`, `excerpt`, `date`). Link every outside fact to a source that was checked. Do not mention the old framework.
+- Blog posts are MDX in `content/blog/` (`title`, `excerpt`, `date`). Link every outside fact to a source that was checked. Do not mention the old framework. New posts are professional and impersonal in tone, and passive forms are welcome. Launch topics and open questions are in `content/blog-plan.md`.
 - Legal text is MDX in `content/privacy.mdx` and `content/terms.mdx`.
 
 ## Brand Rules (MUST follow)

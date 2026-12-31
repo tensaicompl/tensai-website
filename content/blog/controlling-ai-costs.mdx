@@ -1,0 +1,33 @@
+---
+title: "How to keep AI costs under control"
+excerpt: "Where the money goes when AI is used every day, and which measures should be taken first."
+date: "2026-12-28"
+---
+
+During a pilot, the cost of AI is barely noticed. Once a system is used every day by many people, it becomes a regular item in the budget. High bills are often caused by design decisions that can be corrected without any loss of quality.
+
+## Measure cost per completed task
+
+Most providers charge for the amount of text that is processed, measured in tokens. The price per token is easily compared, but it says little about value. A cheaper model that needs three attempts, or whose results have to be corrected by hand, may be the more expensive choice.
+
+The more useful figure is the cost per completed task: the total spent on model usage, divided by the number of tasks finished to the required standard. For this to be calculated, each request has to be recorded with the application, the team and the task to which it belongs.
+
+## Measures in order of effort
+
+**1. Unnecessary input is removed.** Long documents and complete conversation histories are often sent with every request, although only a small part is needed. Shorter and better selected input reduces cost and can improve results as well. More on this can be found in [our article on context engineering](/blog/context-engineering).
+
+**2. Repeated input is cached.** Many requests begin with the same instructions or documents. With prompt caching, these are stored by the provider and charged at a lower rate when they are used again. At Anthropic, for example, reading from the cache costs [a tenth of the normal input price or less](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), depending on the model. Writing to the cache costs more than normal input, so the method pays off only when content is reused.
+
+**3. Work that can wait is processed in batches.** Reports, classifications and nightly checks do not need an immediate answer. For such work, a discount of 50% is offered by both [Anthropic](https://platform.claude.com/docs/en/build-with-claude/batch-processing) and [OpenAI](https://developers.openai.com/api/docs/guides/batch), in return for processing within 24 hours.
+
+**4. The model is matched to the task.** Simple steps such as sorting or extraction can often be handled by a smaller model, while a more capable one is reserved for difficult cases. A [test set](/blog/testing-ai-on-real-work) is needed here, so that it can be shown that quality has been maintained.
+
+**5. The number of steps is limited.** An agent decides for itself how many steps are taken, and each step is charged. Upper limits on steps and spending per task should be set from the first day. If the steps are known in advance, [a fixed workflow](/blog/agents-vs-workflows) will usually be cheaper and more predictable.
+
+Prices and conditions are changed frequently by providers. The figures above were checked in December 2026 and should be confirmed before a decision is based on them.
+
+## Assign the budget
+
+Costs are controlled more effectively when they are visible to those who cause them. Each application should have an owner, a monthly budget and an alert that is triggered well before the limit is reached. A monthly review of the most expensive tasks is generally sufficient.
+
+The aim is not the lowest possible bill. If a system creates more value than it costs, higher usage may be a good sign. What should be avoided is spending that cannot be explained.
