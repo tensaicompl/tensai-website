@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getAllNotes } from "@/lib/content";
 import { SiteNav } from "@/components/layout/SiteNav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -58,7 +59,9 @@ export default function NotesPage() {
         </section>
 
         {/* ── Client-side filter + grid ─────────────────────── */}
-        <NotesClient notes={notes} />
+        <Suspense fallback={null}>
+          <NotesClient notes={notes} />
+        </Suspense>
       </main>
 
       <SiteFooter />

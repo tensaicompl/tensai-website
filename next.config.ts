@@ -24,6 +24,26 @@ const nextConfig: NextConfig = {
         destination: "/legal/terms",
         permanent: true,
       },
+      {
+        source: "/resources",
+        destination: "/reusables",
+        permanent: true,
+      },
+      {
+        source: "/notes/engineering",
+        destination: "/notes?category=Engineering",
+        permanent: true,
+      },
+      {
+        source: "/notes/product",
+        destination: "/notes?category=Product",
+        permanent: true,
+      },
+      {
+        source: "/notes/industry",
+        destination: "/notes?category=Industry",
+        permanent: true,
+      },
     ];
   },
 };

@@ -24,9 +24,9 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     heading: "Notes",
     links: [
       { label: "Latest", href: "/notes" },
-      { label: "Engineering", href: "/notes/engineering" },
-      { label: "Product", href: "/notes/product" },
-      { label: "Industry", href: "/notes/industry" },
+      { label: "Engineering", href: "/notes?category=Engineering" },
+      { label: "Product", href: "/notes?category=Product" },
+      { label: "Industry", href: "/notes?category=Industry" },
     ],
   },
   {
@@ -167,12 +167,15 @@ export function SiteFooter() {
               fontSize: "13px",
               color: "var(--fg-sub-dark)",
               fontFamily: "var(--font-body)",
+              lineHeight: 1.5,
+              flex: "1 1 560px",
+              maxWidth: "960px",
             }}
           >
-            &copy; 2026 TensAI Inc.
+            &copy; 2026 TensAI P.S.A. &middot; TENSAI PROSTA SPÓŁKA AKCYJNA, Bulwar Dedala 6/2, 54-130 Wrocław, Poland; registered by the District Court for Wrocław-Fabryczna, 6th Commercial Division of the National Court Register, KRS 0001252752; NIP 8943290346; share capital PLN 15,000
           </span>
 
-          <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
+          <div style={{ display: "flex", gap: "20px", alignItems: "center", flexShrink: 0 }}>
             {[
               { label: "Privacy", href: "/privacy" },
               { label: "Terms", href: "/terms" },

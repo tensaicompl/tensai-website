@@ -36,7 +36,7 @@ const NAV_ITEMS: NavItem[] = [
     ],
   },
   { label: "Blog", href: "/notes" },
-  { label: "Resources", href: "/resources" },
+  { label: "Resources", href: "/reusables" },
   { label: "About", href: "/about" },
 ];
 
@@ -378,7 +378,7 @@ export function SiteNav() {
                 const isActive = pathname === link.href;
                 return (
                   <Link
-                    key={link.href}
+                    key={`${item.label}-${link.label}`}
                     href={link.href}
                     style={{
                       fontFamily: "var(--font-body)",

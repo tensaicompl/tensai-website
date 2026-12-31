@@ -1,18 +1,35 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { NoteCard } from "@/components/notes/NoteCard";
 import { CategoryFilter } from "@/components/notes/CategoryFilter";
 import type { NotePage } from "@/types";
 
 const CATEGORIES = ["All", "Engineering", "Product", "Industry"];
 
+function resolveCategory(param: string | null): string {
+  if (!param) return "All";
+  const match = CATEGORIES.find(
+    (c) => c.toLowerCase() === param.toLowerCase()
+  );
+  return match ?? "All";
+}
+
 interface NotesClientProps {
   notes: NotePage[];
 }
 
 export function NotesClient({ notes }: NotesClientProps) {
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get("category");
+  const [selectedCategory, setSelectedCategory] = useState(() =>
+    resolveCategory(categoryParam)
+  );
+
+  useEffect(() => {
+    setSelectedCategory(resolveCategory(categoryParam));
+  }, [categoryParam]);
 
   const filteredNotes =
     selectedCategory === "All"
