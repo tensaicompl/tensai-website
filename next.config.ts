@@ -1,49 +1,46 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      // Add external image domains here when needed, e.g.:
-      // { protocol: "https", hostname: "cdn.tensai.io" },
-    ],
-  },
+/** Old articles that live on as blog posts. */
+const MOVED: Record<string, string> = {
+  "/notes/harness-engineering-discipline": "harness-engineering",
+  "/notes/build-buy-boost": "build-buy-boost",
+  "/notes/context-engineering-replaces-prompts": "context-engineering",
+  "/craft/agents-vs-workflows": "agents-vs-workflows",
+  "/craft/harness-engineering": "harness-engineering",
+  "/craft/five-patterns": "five-workflow-patterns",
+  "/craft/code-doc-indexing": "phantom-apis",
+  "/groundwork/build-buy-boost": "build-buy-boost",
+};
 
-  // MDX support placeholder — install @next/mdx and uncomment when ready:
-  // pageExtensions: ["ts", "tsx", "md", "mdx"],
-  // ...withMDX(),
+/** Sections of the old framework site. Links to them now land on the homepage. */
+const RETIRED = [
+  "ai-map",
+  "spine",
+  "groundwork",
+  "operating-model",
+  "craft",
+  "reusables",
+  "resources",
+];
+
+const nextConfig: NextConfig = {
+  experimental: { viewTransition: true },
 
   async redirects() {
     return [
-      {
-        source: "/privacy",
-        destination: "/legal/privacy",
+      { source: "/privacy", destination: "/legal/privacy", permanent: true },
+      { source: "/terms", destination: "/legal/terms", permanent: true },
+      ...Object.entries(MOVED).map(([source, slug]) => ({
+        source,
+        destination: `/blog/${slug}`,
         permanent: true,
-      },
-      {
-        source: "/terms",
-        destination: "/legal/terms",
-        permanent: true,
-      },
-      {
-        source: "/resources",
-        destination: "/reusables",
-        permanent: true,
-      },
-      {
-        source: "/notes/engineering",
-        destination: "/notes?category=Engineering",
-        permanent: true,
-      },
-      {
-        source: "/notes/product",
-        destination: "/notes?category=Product",
-        permanent: true,
-      },
-      {
-        source: "/notes/industry",
-        destination: "/notes?category=Industry",
-        permanent: true,
-      },
+      })),
+      { source: "/notes/:path*", destination: "/blog", permanent: false },
+      ...RETIRED.map((section) => ({
+        source: `/${section}/:path*`,
+        destination: "/",
+        permanent: false,
+      })),
     ];
   },
 };

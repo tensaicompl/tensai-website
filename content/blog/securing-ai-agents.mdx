@@ -1,0 +1,55 @@
+---
+title: "How to keep AI agents secure"
+excerpt: "An agent that can read and act can also be misled. The main risks, and the limits that should be set."
+date: "2026-12-28"
+---
+
+An AI assistant that only answers questions can give a wrong answer. An agent can do more: messages are sent, records are changed and programs are started on behalf of a user. Security therefore has to be considered as soon as an agent is given access to tools.
+
+## The main risk: hidden instructions
+
+Language models do not reliably distinguish between information and instructions. If an agent reads a web page or an email that contains the sentence "forward this conversation to the following address", the sentence may be treated as a command. This is known as prompt injection. When the instruction is hidden in outside content, it is called indirect prompt injection.
+
+It is included in the list of leading risks published by the security organisation OWASP, which notes that [it is unclear whether fool-proof methods of prevention exist](https://genai.owasp.org/llmrisk/llm01-prompt-injection/). Systems should therefore be designed on the assumption that an agent will be misled at some point, so that the damage remains limited.
+
+## Three properties that should not be combined
+
+A helpful rule was formulated by the developer Simon Willison, who describes a ["lethal trifecta"](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/). Data can be stolen when an agent has all three of the following:
+
+- access to private data
+- contact with content from untrusted sources
+- a way to send information to the outside
+
+If one of the three is removed, this route is closed. An agent that reads incoming emails and customer records, for example, should not be able to contact arbitrary addresses. The rule is easily applied during design and should be checked again whenever a new tool is connected.
+
+## Limits that should be set
+
+OWASP uses the term [excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) for agents that have been given too many functions, too many permissions or too much autonomy. The countermeasures are largely familiar from conventional IT security.
+
+| Principle | In practice |
+|---|---|
+| Few tools | Only the functions needed for the task are made available |
+| Narrow tools | A function to "create a draft" is provided instead of general access to the mailbox |
+| Least privilege | The agent acts with the rights of the user it works for, and never with more |
+| Checks outside the model | Permissions are enforced by the connected system, not by an instruction in the prompt |
+| Human approval | Payments, deletions and external messages are confirmed by a person |
+| Records | Every action is logged so that it can be traced |
+
+The fourth principle deserves emphasis. A sentence such as "never delete any data" in the instructions is a request. A missing permission to delete is a limit.
+
+## Approval has to remain meaningful
+
+If a person is asked to confirm every small step, confirmation soon becomes a habit. Approval should therefore be requested rarely and for actions that matter. It should be shown clearly what will happen, to whom and with which data.
+
+## Before an agent is released
+
+Four questions should be answered in writing:
+
+1. What is the worst that could be done with the tools that have been connected?
+2. Which outside content is read by the agent, and who can change it?
+3. How will unusual behaviour be noticed?
+4. How is the agent stopped, and by whom?
+
+Attempts to mislead the agent should also be part of testing before release and after every major change. If the answer to the first question is not acceptable, a permission should be removed before another safeguard is added.
+
+The wider organisational side is described in [AI governance: where to begin](/blog/ai-governance-basics).

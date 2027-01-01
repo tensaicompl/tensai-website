@@ -1,0 +1,45 @@
+/* Component-local styles for the website UI kit.
+   Inherits all tokens from ../../colors_and_type.css */
+
+:root {
+  --nav-h: 72px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--fg-1);
+  font-family: var(--font-body);
+}
+
+/* --- Buttons --- */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; cursor:pointer; font-family:var(--font-body); font-weight:600; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
+.btn.primary { background:var(--accent); color:#fff; padding:14px 26px; border-radius:var(--radius-pill); font-size:15px; box-shadow:0 8px 24px rgba(109,40,217,0.24); }
+.btn.primary:hover { background:var(--accent-hover); box-shadow:var(--shadow-accent); }
+.btn.primary.lg { padding:16px 30px; font-size:16px; }
+.btn.primary.sm { padding:10px 18px; font-size:13px; }
+.btn.midnight { background:var(--color-midnight); color:#fff; padding:14px 26px; border-radius:var(--radius-pill); font-size:15px; }
+.btn.midnight:hover { background:var(--color-midnight-light); }
+.btn.outline { background:#fff; color:var(--fg-1); border:1px solid var(--border); padding:13px 25px; border-radius:var(--radius-pill); font-size:15px; }
+.btn.outline:hover { border-color:var(--fg-3); }
+.btn.ghost { background:transparent; color:var(--fg-2); padding:10px 14px; font-size:14px; border-radius:8px; }
+.btn.ghost:hover { color:var(--fg-1); background:var(--bg-surface); }
+.btn.link { background:transparent; color:var(--accent); padding:0; font-size:14px; }
+.btn.link:hover { color:var(--accent-hover); }
+
+/* --- Section frame --- */
+.section { padding: 96px 32px; }
+.section.tight { padding: 64px 32px; }
+.section.dark { background: var(--color-midnight); color: var(--fg-on-dark); }
+.section.black { background: #000; color:#fff; }
+.section .container { max-width: 1200px; margin: 0 auto; }
+
+.eyebrow { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--fg-3); }
+.section.dark .eyebrow, .section.black .eyebrow { color: var(--fg-sub-dark); }
+
+.h1 { font-family: var(--font-display); font-weight: 700; font-size: 64px; letter-spacing: -0.025em; line-height: 1.05; margin: 0; }
+.h2 { font-family: var(--font-display); font-weight: 700; font-size: 44px; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+.h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter-spacing: -0.01em; line-height: 1.25; margin: 0; }
+
+.lead { font-size: 20px; line-height: 1.55; color: var(--fg-2); margin: 0; }
+.section.dark .lead, .section.black .lead { color: var(--fg-sub-dark); }

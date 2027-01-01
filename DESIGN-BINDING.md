@@ -1,43 +1,56 @@
 # DESIGN-BINDING.md — TensAI Website
 
-**Date:** 2026-05-24
-**Status:** Confirmed
+How this site uses the design system in `.claude/skills/tensai-design/`.
 
-## Token Integration
+## Logo
 
-- **Source:** `.claude/skills/tensai-design/tokens/tokens.json` and `tokens/colors_and_type.css`
-- **Method:** All CSS custom properties from the design system are declared in `src/app/globals.css` `:root {}`. A `@theme inline {}` block maps every token to Tailwind CSS 4 utilities.
-- **Mapping:** Colors, typography, spacing, radii, shadows, and motion are all available as Tailwind classes (e.g., `bg-violet-base`, `text-midnight-base`, `rounded-pill`, `shadow-accent`, `font-display`).
+Everything is generated from the vector files in the design system:
 
-## Fonts
+| File | Source | Used in |
+|---|---|---|
+| `public/brand/enso.webp` | `icon-black.svg`, trimmed | Homepage hero |
+| `public/brand/enso-small.webp` | same | Header, footer |
+| Letter outlines in `src/components/Logo.tsx` | `logo-lockup-black.svg` | Header, footer |
+| `src/app/icon.svg`, `favicon.ico` | `enso.webp`, transparent. The SVG turns white in dark mode | Browser tabs |
+| `src/app/apple-icon.png` | `icon-black.svg` on white, because iOS fills transparency with black | Home screens |
+| `src/app/opengraph-image.png` | `logo-lockup-black.svg` | Link previews |
 
-| Font | Role | Weights | Method |
-|------|------|---------|--------|
-| Montserrat | Display (`--font-display`) | 400, 500, 600, 700, 800 | `next/font/google` with `display: swap` |
-| Inter | Body (`--font-body`) | 400, 500, 600, 700 | `next/font/google` with `display: swap` |
-| JetBrains Mono | Code (`--font-mono`) | 400, 500 | `next/font/google` with `display: swap` |
+The images are used as CSS masks filled with `currentColor`, so one file covers
+light and dark surfaces. The design system only ships a stacked lockup. The
+horizontal version in the header puts the same mark and letters side by side.
 
-CSS variables `--font-montserrat`, `--font-inter`, `--font-jetbrains-mono` are set on `<html>` via Next.js font classes and consumed by the `--font-display`, `--font-body`, `--font-mono` definitions in globals.css.
+## Tokens
 
-## Five Brand Rules — Enforcement
+Declared in `src/app/globals.css` and mapped to Tailwind utilities (`text-ink`,
+`bg-surface`, `border-line`). Brand constants never change with the theme; only
+semantic roles do.
 
-1. **Reserved violet.** `Button` component's `primary` variant is the only violet element. All other variants (outline, ghost, midnight, link) use midnight or gray. Enforced by component API — no raw violet classes used outside `Button primary`.
-2. **Enso as only ornament.** Logo assets in `public/logos/` are the sole ornamental elements. No gradients, abstract blobs, or illustrated metaphors in any component.
-3. **No emoji, no exclamation marks, no hype.** Copy in all components and pages follows design system voice guidelines. No emoji characters anywhere in the codebase.
-4. **Off-white #FAFAFA backgrounds, midnight #0F172A headlines.** `--bg-page` (#FAFAFA) set on body. All heading elements use `--fg-1` (midnight). Pure white (#FFF) used only for card surfaces (`--bg-card`).
-5. **Brand name is TensAI.** Hardcoded in `SiteNav` and `SiteFooter` as "TensAI" — capital T, lowercase ens, capital AI.
+Additions that are not in the design system:
 
-## Stack Choice
+- `--dur-reveal` (800ms) and `--dur-draw` (1600ms). The system caps UI motion at
+  500ms and the enso at 1.2s. These two are slower, for scroll entrances and the
+  brush only.
+- White page, black logo and text, neutral greys. The owner chose these over the
+  off-white and midnight in the system.
+- Dark theme values. The system ships none.
 
-**Next.js 15 (App Router)** chosen over the design system's Vite + React 18 template because:
-- The site is content-heavy with 23+ concept pages, all MDX-authored. Next.js provides native SSG/SSR for SEO-critical content pages.
-- App Router supports per-route layouts (marketing vs. future app shell), streaming, and built-in metadata API.
-- Native Vercel deployment with preview environments per PR.
-- MDX pipeline support via `@next/mdx` or `next-mdx-remote`.
+## Type
 
-The design system's token file remains the single source of visual truth — no Tailwind defaults override it.
+Montserrat for display, Inter for text, JetBrains Mono for placeholders, all
+through `next/font`. The letters in the logo are not Montserrat, which is why
+the logo is never typed.
 
-## Gaps and Notes
+## Motion
 
-- Fonts are currently loaded via `next/font/google` (CDN at build time, self-hosted in output). For production, font files could be vendored into `public/fonts/` for full offline control — not blocked for launch.
-- The design system ships no dark mode tokens. This project does not implement dark mode.
+| What | How |
+|---|---|
+| Enso draws itself once | Conic mask over a bitmap, CSS only |
+| Hero text | `.rise`, CSS only, does not wait for JavaScript |
+| Scroll entrances | `<Reveal>`, one shared IntersectionObserver |
+| Stand-in product animations | `.demo-bar`, CSS only, plays once when in view |
+| Product walkthrough | Sticky stage; one IntersectionObserver picks the active step |
+| Product window lifts on hover | `transform` transition |
+| Page changes | React `<ViewTransition>`; product names morph into page titles |
+| Theme change | View transition crossfade |
+
+All of it is off under `prefers-reduced-motion: reduce`.

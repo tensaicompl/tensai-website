@@ -1,0 +1,35 @@
+/* Loads the TensAI design tokens (copied to public/ during scaffold). */
+@import "/tokens.css";
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg-page); color: var(--fg-1); font-family: var(--font-body); }
+a { color: inherit; text-decoration: none; }
+
+/* Reusable container */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+/* Buttons — reserved-violet rule: use .btn-primary on the ONE hero CTA per surface.
+   For secondary actions, use .btn-midnight or .btn-outline. */
+.btn-primary {
+  background: var(--accent); color: #fff; border: 0;
+  padding: 14px 26px; border-radius: var(--radius-pill);
+  font: 600 15px/1 var(--font-body); cursor: pointer;
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.24);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.btn-primary:hover { background: var(--accent-hover); }
+
+.btn-midnight {
+  background: var(--color-midnight); color: #fff; border: 0;
+  padding: 14px 26px; border-radius: var(--radius-pill);
+  font: 600 15px/1 var(--font-body); cursor: pointer;
+}
+.btn-midnight:hover { background: var(--color-midnight-light); }
+
+.btn-outline {
+  background: #fff; color: var(--fg-1);
+  border: 1px solid var(--border);
+  padding: 13px 25px; border-radius: var(--radius-pill);
+  font: 600 15px/1 var(--font-body); cursor: pointer;
+}
+.btn-outline:hover { border-color: var(--fg-3); }

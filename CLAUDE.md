@@ -3,78 +3,58 @@
 # CLAUDE.md — TensAI Website
 
 ## Project Overview
-TensAI public website — a content architecture site with 18 canonical AI concepts across three pillars (Groundwork, Operating Model, Craft). Built with Next.js 16 App Router, TypeScript, Tailwind CSS 4.
+Company website of TensAI, an AI startup that made AgentVan, qAgent Platform and No-Merger. Built with Next.js 16 App Router, TypeScript, Tailwind CSS 4.
+
+The earlier "framework" site (AI Map, Spine, Groundwork, Operating Model, Craft, Reusables and all diagrams) was removed on purpose. Do not bring it back. Six of its articles live on as blog posts.
+
+## Local only
+This repo has no git remote on purpose. Do not add one, push, or deploy unless the owner asks.
 
 ## Key Commands
 - `npm run dev` — Start development server
 - `npm run build` — Production build
 - `npm run lint` — ESLint
 - `npx tsc --noEmit` — Type check
-- `npx vercel deploy --prod` — Deploy to production
 
-## Architecture
-- All content is MDX in `content/` — concept pages, notes, static pages
-- Design tokens from `.claude/skills/tensai-design/tokens/` mapped in `src/app/globals.css`
-- No `tailwind.config.ts` — Tailwind CSS 4 uses `@theme inline` in globals.css
-- Server components by default; "use client" only where interactivity needed
-- `src/lib/content.ts` loads MDX at build time with frontmatter validation
-- `src/lib/spine-data.ts` defines the 18 canonical concepts and 3 pillars
-
-## Content Pipeline
-- Concept frontmatter: title, pillar, slug, definition, spineConcepts, relatedNotes, status, order
-- Note frontmatter: title, excerpt, date, author, category, tags, published
-- Build fails on missing required frontmatter fields
-- MDX components available: ContentPlaceholder, Callout (info/warning/note), CodeBlock
+## Content Rules
+- Never invent product descriptions, metrics, customers, quotes or team facts. If something is unknown, use `<Placeholder>`.
+- Product content lives only in `src/lib/products.ts`. Empty fields render as placeholders.
+- Main message (the owner's wording): "We help enterprises unlock the value of AI". We are practitioners and builders, and we focus on outcomes. Never use the word "hype" in site copy.
+- Voice: warm and confident, like a person talking to a client. Avoid both flat, literal sentences and buzzwords. British spelling. No em dashes in page copy.
+- Site URL and contact email live in `src/lib/site.ts`.
+- Blog posts are MDX in `content/blog/` (`title`, `excerpt`, `date`). Link every outside fact to a source that was checked. Do not mention the old framework. New posts are professional and impersonal in tone, and passive forms are welcome. Launch topics and open questions are in `content/blog-plan.md`.
+- Legal text is MDX in `content/privacy.mdx` and `content/terms.mdx`.
 
 ## Brand Rules (MUST follow)
-1. Violet (#6D28D9) only on ONE primary CTA per surface + brand mark
-2. Enso is the only ornament — no gradients, blobs, illustrations
-3. No emoji, no exclamation marks, no hype ("Unleash", "Supercharge")
-4. Backgrounds #FAFAFA (never #FFF for pages), headlines #0F172A (never pure black)
+1. White pages (`#FFFFFF`), black logo and black headlines. The owner chose this over the off-white and midnight in the design skill.
+2. Buttons are black (`.btn-solid`) or outlined (`.btn-outline`). Violet (#6D28D9) is only the focus ring.
+3. Enso is the only ornament: no gradients, blobs, illustrations
+4. No emoji, no exclamation marks, no hype ("Unleash", "Supercharge")
 5. Brand name always "TensAI" — capital T, lowercase ens, capital AI
-
-## Design System
-- Tokens: `.claude/skills/tensai-design/tokens/tokens.json`
-- CSS variables: `src/app/globals.css` `:root {}` block
-- Tailwind mapping: `@theme inline {}` block in globals.css
-- References: `.claude/skills/tensai-design/references/website/` for component patterns
-- See `DESIGN-BINDING.md` for integration details
+6. Logo only through `src/components/Logo.tsx`. Never set the logo in live text.
 
 ## Route Structure
 
-| Route | File | Notes |
-|---|---|---|
-| `/` | `src/app/page.tsx` | Homepage |
-| `/spine` | `src/app/spine/page.tsx` | 18 canonical concepts map |
-| `/groundwork` | `src/app/groundwork/page.tsx` | Pillar I index |
-| `/groundwork/[slug]` | `src/app/groundwork/[slug]/page.tsx` | Concept pages |
-| `/operating-model` | `src/app/operating-model/page.tsx` | Pillar II index |
-| `/operating-model/[slug]` | `src/app/operating-model/[slug]/page.tsx` | Concept pages |
-| `/craft` | `src/app/craft/page.tsx` | Pillar III index |
-| `/craft/[slug]` | `src/app/craft/[slug]/page.tsx` | Concept pages |
-| `/notes` | `src/app/notes/page.tsx` | Notes listing |
-| `/notes/[slug]` | `src/app/notes/[slug]/page.tsx` | Individual note |
-| `/about` | `src/app/about/page.tsx` | About page |
-| `/contact` | `src/app/contact/page.tsx` | Contact form |
-| `/legal/privacy` | `src/app/legal/privacy/page.tsx` | Privacy policy |
-| `/legal/terms` | `src/app/legal/terms/page.tsx` | Terms of service |
-| `/api/contact` | `src/app/api/contact/route.ts` | Contact form API handler |
-
-## Component Map
-
-| Directory | Purpose |
+| Route | File |
 |---|---|
-| `src/components/ui/` | Base primitives: Badge, Button, Card, Chip, Eyebrow, Input, Select, Textarea |
-| `src/components/layout/` | SiteNav, SiteFooter, RevealOnScroll |
-| `src/components/mdx/` | MDX shortcodes: Callout, CodeBlock, ContentPlaceholder |
-| `src/components/content/` | Concept page blocks: ConceptConnections, CrossAltitudeStrip, LinkedNotes |
-| `src/components/diagrams/` | SVG diagram components: SteeringDiagram, FinopsDiagram, HarnessDiagram, etc. All use IntersectionObserver entrance animations, CSS transition staggers, and SMIL flowing dots (gated on `visible && !reducedMotion`). Dashed research-frontier box in SteeringDiagram extends to x=904 to contain intervention labels. |
-| `src/components/notes/` | NoteCard, CategoryFilter |
-| `src/components/marketing/` | TheIndex (expandable map diagram) |
+| `/` | `src/app/page.tsx` |
+| `/products` | `src/app/products/page.tsx` |
+| `/products/[slug]` | `src/app/products/[slug]/page.tsx` |
+| `/blog`, `/blog/[slug]` | `src/app/blog/` (reads `src/lib/blog.ts`) |
+| `/about` | `src/app/about/page.tsx` |
+| `/contact` | `src/app/contact/page.tsx` |
+| `/legal/privacy`, `/legal/terms` | `src/app/legal/*/page.tsx` |
+| `/api/contact` | `src/app/api/contact/route.ts` (sends through Resend) |
+
+Old framework URLs redirect in `next.config.ts`: to the matching blog post if there is one, otherwise to `/`.
 
 ## Important Patterns
-- Next.js 15: `params` is a Promise — always `await params` in dynamic routes
-- Hover effects use CSS `<style>` tags, not JS event handlers (server components)
-- No UI component library — all components custom, built from design system
-- Links use `next/link` Link component
-- Notes listing uses a client component (`NotesClient.tsx`) for category filtering; the parent `notes/page.tsx` is a server component that passes data down
+- `SiteNav` and `SiteFooter` are in the root layout. Each page wraps its content in `<Page>`, which provides the page transition.
+- Keep pages quiet: three type sizes (`.title`, `.heading`, `.lead`) plus `.display` for the homepage headline only, hairlines, and `.split` for a label beside a list.
+- Every hairline list uses `.rows` and `.row`: equal row heights, content centred vertically, one shared first-column width. Do not set row sizes per list.
+- Product animations are stand-ins for now: `<DemoPlaceholder>` inside `<Window>`. The product page uses `<Walkthrough>`, which keeps one animation in place while the steps scroll. Real animations replace the `demo` of each step.
+- Tokens, shared classes and all motion are in `src/app/globals.css`. See `DESIGN-BINDING.md`.
+- Animate only `opacity` and `transform`, inside `prefers-reduced-motion: no-preference`. Use `<Reveal>` for scroll entrances, but never on text lists.
+- Theme is `data-theme` on `<html>`, set by the inline script in `layout.tsx` before first paint.
+- `params` is a Promise — always `await params` in dynamic routes.
+- Server components by default; "use client" only where interactivity is needed.
