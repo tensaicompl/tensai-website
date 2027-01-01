@@ -32,7 +32,7 @@ export function SiteFooter() {
           <Link href="/" aria-label="TensAI home" className="inline-block">
             <Logo />
           </Link>
-          <p className="mt-4 text-ink-3">&copy; 2026 TensAI Inc.</p>
+          <p className="mt-4 text-ink-3">&copy; 2026 TensAI P.S.A.</p>
         </div>
         {COLUMNS.map((column) => (
           <nav key={column.heading} aria-label={column.heading}>
@@ -48,6 +48,11 @@ export function SiteFooter() {
             </ul>
           </nav>
         ))}
+      </div>
+      <div className="shell mt-10 border-t border-line pt-6 text-xs leading-relaxed text-ink-3">
+        TENSAI PROSTA SPÓŁKA AKCYJNA, Bulwar Dedala 6/2, 54-130 Wrocław, Poland; registered by the
+        District Court for Wrocław-Fabryczna, 6th Commercial Division of the National Court
+        Register, KRS 0001252752; NIP 8943290346; share capital PLN 15,000.
       </div>
     </footer>
   );
